@@ -1,34 +1,85 @@
-import os
 from pathlib import Path
-from pydantic import BaseModel
+
 from dotenv import load_dotenv
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
-load_dotenv(os.path.join(BASE_DIR, ".env"))
 
-class Settings(BaseModel):
-    # API Metadata
-    PROJECT_NAME: str = "tutor-rag"
+load_dotenv(BASE_DIR / ".env")
+
+
+class Settings(BaseSettings):
+    """
+    Application configuration settings.
+    """
+
+    # =========================
+    # API Configuration
+    # =========================
+
+    PROJECT_NAME: str = "smart teaching assistant"
+
+    VERSION: str = "1.0.0"
+
     API_V1_STR: str = "/api/v1"
-    
-    # LLM & AI Keys (from requirements)
-    GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
-    OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
-    
-    # Vector Database
-    PINECONE_API_KEY: str = os.getenv("PINECONE_API_KEY", "")
-    PINECONE_INDEX_NAME: str = os.getenv("PINECONE_INDEX_NAME", "")
-    PINECONE_ENVIRONMENT: str = os.getenv("PINECONE_ENVIRONMENT", "")
-    # Database (MongoDB)
-    MONGODB_URL: str = os.getenv("MONGODB_URL", "")
-    DATABASE_NAME: str = os.getenv("DATABASE_NAME", "")
-    
-    # Security & Auth
-    # Note: Use a strong secret key in production
-    SECRET_KEY: str = os.getenv("SECRET_KEY", "")
-    ALGORITHM: str = os.getenv("ALGORITHM", "HS256")
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", 60 * 24 * 7))  # 7 days
 
-# Instantiate for use in other modules
+    DEBUG: bool = True
+
+    # =========================
+    # AI / LLM Configuration
+    # =========================
+
+    GROQ_API_KEY: str = ""
+
+    OPENAI_API_KEY: str = ""
+
+    # =========================
+    # Pinecone Vector Database
+    # =========================
+
+    PINECONE_API_KEY: str = ""
+
+    PINECONE_INDEX_NAME: str = ""
+
+    PINECONE_ENVIRONMENT: str = ""
+
+    # =========================
+    # MongoDB Configuration
+    # =========================
+
+    MONGODB_URL: str = ""
+
+    DATABASE_NAME: str = ""
+
+    # =========================
+    # Authentication & Security
+    # =========================
+
+    SECRET_KEY: str = ""
+
+    ALGORITHM: str = "HS256"
+
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 10080
+
+    # =========================
+    # CORS Configuration
+    # =========================
+
+    ALLOWED_ORIGINS: list[str] = [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000"
+    ]
+
+    # =========================
+    # Pydantic Settings Config
+    # =========================
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore"
+    )
+
+
 settings = Settings()
