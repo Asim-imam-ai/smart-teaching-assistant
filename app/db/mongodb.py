@@ -59,5 +59,7 @@ def get_db() -> Database:
 
     return mongo_db.db
 
+
+
 if __name__ == "__main__":
     mongo_db.connect_db()
