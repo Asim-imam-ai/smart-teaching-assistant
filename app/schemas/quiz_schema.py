@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import List, Optional, Dict, Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -45,3 +45,15 @@ class QuizAnswerRequestSchema(BaseModel):
         ...,
         min_length=1
     )
+    
+class QuizResponseSchema(BaseModel):
+    quiz: str
+    sources: List[str]
+    quiz_id: str
+
+
+class QuizHistoryResponseSchema(BaseModel):
+    message: str
+    history: List[Dict[str, Any]]
+    
+

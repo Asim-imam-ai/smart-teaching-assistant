@@ -1,7 +1,8 @@
 import asyncio
 from typing import Any
-from embedding_services import generate_embeddings  
-from pinecone_client import pinecone_index
+# from embedding_services import generate_embeddings  
+from .embedding_services import generate_embeddings
+from .pinecone_client import pinecone_index
 from db.collections import chunk_collection
 
 
