@@ -1,20 +1,48 @@
 # Smart Teaching Assistant
 
-An AI-powered educational platform for topic-based and document-grounded assessment generation, interactive RAG tutoring, automated MCQ grading, and mastery tracking.
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-Agentic%20Workflows-1C3C3C)](https://www.langchain.com/langgraph)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL%20%2F%20Neon-Async-4169E1?logo=postgresql&logoColor=white)](https://neon.tech/)
+[![Redis](https://img.shields.io/badge/Redis%20%2B%20ARQ-Task%20Queue-DC382D?logo=redis&logoColor=white)](https://redis.io/)
+[![Pinecone](https://img.shields.io/badge/Pinecone-Vector%20DB-000000)](https://www.pinecone.io/)
+[![Cloudflare R2](https://img.shields.io/badge/Cloudflare%20R2-Object%20Storage-F38020?logo=cloudflare&logoColor=white)](https://www.cloudflare.com/developer-platform/r2/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-Built with **FastAPI**, **SQLAlchemy (Async) + PostgreSQL/Neon**, **LangGraph**, **OpenAI Structured Outputs**, **Pinecone**, **Redis + ARQ**, **Cloudflare R2**, and **React + TypeScript + Vite + Tailwind CSS**.
+An open-source, production-oriented AI educational platform for **document-grounded assessment generation**, **RAG-powered AI tutoring**, **automated MCQ grading**, and **student mastery tracking**.
 
 ---
 
 ## Key Features
 
-- **Authentication & Multi-Tenant RBAC**: JWT access tokens, rotating refresh cookies, CSRF protection, server-side session revocation, and role-based access (`admin`, `teacher`, `student`) across organizations and courses.
-- **Document Ingestion & RAG Grounding**: Private and course-scoped `PDF`, `DOCX`, and `TXT` uploads stored in Cloudflare R2, chunked and embedded via OpenAI, and indexed into tenant-isolated Pinecone namespaces via ARQ background workers.
-- **Reliable Assessment Generation**: Generates **5–20 MCQs**, **3 conceptual short-answer questions**, and **1 long-answer question** with model answers and marking points. Enforces exact counts via deterministic reconciliation + targeted completion, and enforces document citations at the OpenAI JSON-schema `enum` level plus strict application-level validation.
-- **Multilingual Support (English & Urdu)**: Supports full assessment generation in **English** (`en`) and **Urdu** (`ur`, اردو script) while preserving strict document-chunk citations even when source PDFs are in English.
-- **Study & Practice Modes**: Answer-hidden practice mode with deterministic MCQ grading, plus an explicit study mode revealing model answers, explanations, and source citations.
-- **RAG AI Tutor**: Multi-turn conversational tutor backed by LangGraph and `AsyncPostgresSaver` checkpointing with connection pool health checks, keepalives, and transient retry recovery.
-- **Learning Progress & Approvals**: Per-topic mastery scoring, adaptive difficulty recommendations, and teacher approval workflows for course assessments.
+- **Multi-Tenant Authentication & RBAC**: RS256 JWT access tokens (`PyJWT`), Argon2 password hashing (`argon2-cffi`), HTTP-only rotating refresh cookies, CSRF double-submit protection, server-side session revocation, and `admin` / `teacher` / `student` role enforcement across organizations and courses.
+- **Document Ingestion & RAG Grounding**: Upload `PDF`, `DOCX`, and `TXT` reference materials to **Cloudflare R2**, extract and chunk text (`pypdf`, `python-docx`, `langchain-text-splitters`), generate OpenAI embeddings, and index vectors into tenant-isolated **Pinecone** namespaces via **Redis + ARQ** workers.
+- **Exact-Count, Citation-Enforced Assessment Generation**: Generates **5–20 MCQs**, **3 conceptual short-answer questions**, and **1 long-answer question** with model answers and marking points. Enforces exact question counts via deterministic reconciliation + targeted completion, and enforces valid document citations at the OpenAI JSON-schema `enum` level plus strict backend validation.
+- **Multilingual Support (English & Urdu)**: Full assessment generation in **English** (`en`) and **Urdu** (`ur`, اردو script) while preserving verifiable document-chunk citations even when reference PDFs are in English.
+- **Practice & Study Modes**: Answer-hidden practice mode with deterministic MCQ grading, plus an explicit study mode revealing model answers, explanations, and source chunk citations.
+- **RAG AI Tutor with Durable Checkpointing**: Multi-turn conversational tutor orchestrated by **LangGraph** and persisted via `AsyncPostgresSaver` (`psycopg` + `psycopg_pool`) with AES-encrypted checkpoints (`pycryptodome`), pool health checks, TCP keepalives, and transient retry recovery.
+- **Learning Progress & Teacher Approvals**: Topic-level mastery scoring, adaptive difficulty recommendations, and teacher approval workflows for course assessments.
+
+---
+
+## Technology Stack
+
+| Layer | Technologies Used | Purpose |
+| :--- | :--- | :--- |
+| **Backend API** | Python 3.12+, FastAPI, Uvicorn, Pydantic v2, `uv` | Async REST API, strict schema validation, dependency injection |
+| **AI & Agents** | OpenAI API (Structured Outputs & Embeddings), LangGraph, LangSmith | Multi-step planning, verification, repair, and RAG tutor workflows |
+| **Primary Database** | PostgreSQL / Neon, SQLAlchemy 2 (Async), `asyncpg`, Alembic | Relational data, migrations, and async session management |
+| **Checkpointing** | `psycopg[binary,pool]`, `langgraph-checkpoint-postgres`, `pycryptodome` | Durable, AES-encrypted LangGraph conversation state |
+| **Vector Search** | Pinecone | Serverless cosine similarity search with tenant/owner namespaces |
+| **Object Storage** | Cloudflare R2 (`boto3` S3-compatible client) | Private storage for uploaded PDF, DOCX, and TXT documents |
+| **Queue & Workers** | Redis (via Docker), ARQ (`arq`) | Asynchronous document indexing & assessment generation jobs |
+| **Document Parsing** | `pypdf`, `python-docx`, `langchain-text-splitters` | Text extraction, page tracking, and chunking |
+| **Frontend** | React 19, TypeScript, Vite, Tailwind CSS, TanStack Query, React Router, Lucide | Responsive SPA for students, teachers, and admins |
+| **Security** | `PyJWT[crypto]`, `argon2-cffi`, Rotating Refresh Cookies, CSRF | End-to-end auth, session revocation, and tenant isolation |
+| **Containers & Proxy** | Docker, Nginx (`frontend/nginx.conf.template`) | Containerized backend API/worker and static frontend serving |
+| **Testing & Quality** | Pytest, `pytest-asyncio`, `httpx`, `aiosqlite`, Ruff, Vitest, Playwright | Unit, agent, integration, security, and E2E verification |
 
 ---
 
@@ -22,13 +50,13 @@ Built with **FastAPI**, **SQLAlchemy (Async) + PostgreSQL/Neon**, **LangGraph**,
 
 ```mermaid
 flowchart LR
-    Client["React + Vite SPA\n(localhost:5173)"] -->|"REST /api/v1\nBearer + Refresh Cookie"| API["FastAPI Backend\n(app.main)"]
-    API -->|"SQLAlchemy Async"| PG["PostgreSQL / Neon\n+ LangGraph Checkpoints"]
-    API -->|"Enqueue Jobs"| Redis["Redis + ARQ Worker\n(workers.main)"]
-    API -->|"Object Storage"| R2["Cloudflare R2"]
-    API -->|"Vector Search"| Pinecone["Pinecone"]
+    Client["React 19 + Vite SPA\n(localhost:5173)"] -->|"REST /api/v1\nBearer + Refresh Cookie"| API["FastAPI Backend\n(app.main)"]
+    API -->|"SQLAlchemy Async\n(asyncpg)"| PG["PostgreSQL / Neon\n+ LangGraph Checkpoints (psycopg_pool)"]
+    API -->|"Enqueue Jobs"| Redis["Redis (Docker)\n+ ARQ Worker"]
+    API -->|"Private Documents"| R2["Cloudflare R2\n(boto3)"]
+    API -->|"Vector Retrieval"| Pinecone["Pinecone\n(Serverless Index)"]
     API -->|"Structured Outputs & Embeddings"| OpenAI["OpenAI API"]
-    Redis -->|"Ingest Docs & Generate Assessments"| PG
+    Redis -->|"ingest_document &\ngenerate_assessment_task"| PG
     Redis --> R2
     Redis --> Pinecone
     Redis --> OpenAI
@@ -36,10 +64,10 @@ flowchart LR
 
 ### Architectural Boundaries
 
-- **Frontend (`frontend/src/`)**: Communicates exclusively through `/api/v1` using memory-held access tokens and HTTP-only refresh cookies. User documents are never sent directly from browser code to OpenAI.
-- **Backend API (`backend/app/api/`, `backend/app/services/`)**: Enforces tenant, course, document, and answer-key authorization before any retrieval or LLM call.
-- **Workers (`backend/workers/`)**: Process document ingestion (`ingest_document`) and assessment generation (`generate_assessment_task`) asynchronously and persist status transitions (`queued` → `processing` → `completed`/`failed`) in PostgreSQL.
-- **Agents (`backend/app/agents/`)**: LangGraph workflows orchestrate topic normalization, assessment planning, context retrieval, structured generation, verification, bounded repair, and RAG tutoring.
+- **Client (`frontend/src/`)**: Communicates exclusively through `/api/v1` using memory-held access tokens and HTTP-only refresh cookies. User documents are never sent directly from browser code to OpenAI.
+- **API & Services (`backend/app/api/`, `backend/app/services/`)**: Enforce organization, course, document, and answer-key permissions before any retrieval or LLM invocation.
+- **Workers (`backend/workers/`)**: Execute `ingest_document` and `generate_assessment_task` asynchronously via Redis/ARQ and persist status transitions (`queued` → `processing` → `completed`/`failed`) in PostgreSQL.
+- **Agent Workflows (`backend/app/agents/`)**: LangGraph graphs orchestrate topic normalization, assessment planning, context retrieval, structured generation, verification, repair, and RAG tutoring.
 
 ---
 
@@ -117,7 +145,7 @@ smart-teaching-assistant/
 │   ├── package.json
 │   ├── package-lock.json
 │   └── vite.config.ts
-├── docs/                     # Architecture, API, deployment, security, runbook & screenshots
+├── docs/                     # Application UI screenshots
 ├── scripts/                  # Bootstrap and smoke test scripts
 ├── .dockerignore
 ├── .env.example
@@ -161,17 +189,41 @@ smart-teaching-assistant/
 
 - **Python** 3.12–3.13 and **uv**
 - **Node.js** 22+ and **npm**
-- **PostgreSQL** (or Neon)
-- **Redis**
+- **Docker** (for running Redis locally and building production containers)
+- **PostgreSQL** (or [Neon](https://neon.tech/))
 - **OpenAI**, **Pinecone**, and **Cloudflare R2** accounts/credentials
 
-### 1. Backend Setup (PowerShell)
+### 1. Start Redis via Docker
+
+```powershell
+docker run -d --name sta-redis -p 6379:6379 redis:7-alpine
+```
+
+Verify Redis is running:
+
+```powershell
+docker exec sta-redis redis-cli ping
+# Expected output: PONG
+```
+
+### 2. Configure Environment Variables
 
 ```powershell
 Copy-Item .env.example .env
-# Edit .env with your database, Redis, OpenAI, Pinecone, R2, and LANGGRAPH_AES_KEY values.
-# Set COOKIE_SECURE=false only for local development.
+```
 
+Edit `.env` with your credentials:
+- **PostgreSQL / Neon**: `DATABASE_URL` (e.g., `postgresql+asyncpg://...`)
+- **Redis**: `REDIS_URL=redis://localhost:6379/0`
+- **OpenAI**: `OPENAI_API_KEY`, `OPENAI_CHAT_MODEL`, `OPENAI_EMBEDDING_MODEL`
+- **Pinecone**: `PINECONE_API_KEY`, `PINECONE_INDEX_NAME` (1536-dim cosine index)
+- **Cloudflare R2**: `R2_ENDPOINT_URL`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`
+- **LangGraph Checkpointer**: `LANGGRAPH_CHECKPOINT_ENABLED=true`, `LANGGRAPH_AES_KEY` (base64-encoded 32-byte key)
+- **Local Dev Cookies**: `COOKIE_SECURE=false` (set `true` in HTTPS production)
+
+### 3. Backend & Worker Setup (PowerShell)
+
+```powershell
 cd backend
 uv sync
 uv run python -m app.cli generate-keys
@@ -185,7 +237,7 @@ In a second terminal inside `backend/`, start the ARQ background worker:
 uv run arq workers.main.WorkerSettings
 ```
 
-### 2. Frontend Setup
+### 4. Frontend Setup
 
 ```powershell
 cd frontend
@@ -196,11 +248,25 @@ npm run dev
 
 Open `http://localhost:5173` (or `http://127.0.0.1:5173` matching `FRONTEND_URL`).
 
-### 3. Provisioning an Admin User
+### 5. Provisioning an Admin User
 
 ```powershell
 cd backend
 uv run python -m app.cli promote-admin --email admin@example.org
+```
+
+---
+
+## Docker Builds
+
+Build the backend API/worker image and the Nginx-served frontend image:
+
+```powershell
+# Backend image
+docker build -t smart-teaching-assistant-backend -f backend/Dockerfile backend
+
+# Frontend image
+docker build -t smart-teaching-assistant-frontend -f frontend/Dockerfile frontend
 ```
 
 ---
@@ -220,8 +286,14 @@ npm run build
 
 ---
 
-## Security & Documentation
+## Security Notes
 
-- All OpenAI, Pinecone, R2, PostgreSQL, and JWT signing credentials remain server-side; never expose secrets in `VITE_*` variables or commit `.env` / `backend/secrets/`.
+- All OpenAI, Pinecone, Cloudflare R2, PostgreSQL, and JWT signing credentials remain server-side; never expose secrets in `VITE_*` variables or commit `.env` / `backend/secrets/`.
 - Set `COOKIE_SECURE=true` and serve over HTTPS in production.
-- Detailed guides: [Architecture](docs/architecture.md), [API](docs/api.md), [Agent Workflows](docs/agent-workflows.md), [Database Schema](docs/database-schema.md), [Deployment](docs/deployment.md), [Runbook](docs/runbook.md), [Security](docs/security.md), and [Testing](docs/testing.md).
+- AI-generated assessments and tutor responses should be reviewed by educators before high-stakes classroom use.
+
+---
+
+## Contributing
+
+Contributions, issues, and feature requests are welcome! Feel free to open an issue or submit a pull request.
