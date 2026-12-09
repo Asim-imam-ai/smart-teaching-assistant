@@ -1,0 +1,50 @@
+[project]
+name = "smart-teaching-assistant-backend"
+version = "0.1.0"
+description = "Smart Teaching Assistant — Phase 1, 2 and 3 backend"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.30,<1",
+  "pydantic-settings>=2.5,<3",
+  "pydantic[email]>=2.9,<3",
+  "sqlalchemy[asynci0]>=2.0.35,<3",
+  "asyncpg>=0.30,<1",
+  "psycopg[binary,pool]>=3.2,<4",
+  "alembic>=1.13,<2",
+  "PyJWT[crypto]>=2.9,<3",
+  "argon2-cffi>=23.1,<27",
+  "python-multipart>=0.0.12,<1",
+  "openai>=1.100,<3",
+  "pinecone<10",
+  "boto3>=1.35,<2",
+  "arq>=0.26,<1",
+  "redis>=5,<8",
+  "pypdf>=5,<7",
+  "python-docx>=1.1,<2",
+  "langchain-text-splitters>=0.3,<2",
+  "langgraph>=1.0,<2",
+  "langgraph-checkpoint-postgres>=3,<5",
+  "pycryptodome>=3.20,<4",
+  "langsmith>=0.4,<1",
+  "greenlet>=3.5.6",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3,<10",
+  "pytest-asyncio>=0.24,<2",
+  "httpx>=0.27,<1",
+  "aiosqlite>=0.20,<1",
+  "ruff>=0.7,<1",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
