@@ -1,0 +1,4 @@
+import type {Question} from '../types';
+import {Badge,TextArea} from '../../../components/ui';
+import {AnswerReveal} from './AnswerReveal';
+export function ShortQuestion({question,answer='',onAnswer,study=false}:{question:Question;answer?:string;onAnswer?:(text:string)=>void;study?:boolean}){return <article className="surface p-5"><div className="flex gap-2 items-center mb-3"><Badge tone="info">Conceptual short answer</Badge><span className="text-xs text-slate-500">{question.topic}</span></div><h3 className="font-bold text-ink">{question.question}</h3>{study?<div className="mt-4"><AnswerReveal>{question.model_answer}</AnswerReveal></div>:<TextArea className="mt-4" value={answer} onChange={e=>onAnswer?.(e.target.value)} placeholder="Write your explanation in your own words…" rows={3}/>}</article>}

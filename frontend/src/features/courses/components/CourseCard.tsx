@@ -1,0 +1,4 @@
+import {BookOpen,Users,ArrowUpRight} from 'lucide-react';
+import type {Course} from '../../../types';
+import {Badge,Card} from '../../../components/ui';
+export function CourseCard({course}:{course:Course}){return <Card className="hover:shadow-md transition"><div className="flex justify-between"><div className="grid place-items-center size-12 rounded-xl bg-indigo-50 text-brand-600"><BookOpen size={23}/></div><ArrowUpRight size={19} className="text-slate-300"/></div><h3 className="font-extrabold text-lg text-ink mt-5">{course.title}</h3><p className="text-sm text-slate-500 mt-1">{course.subject}</p><div className="mt-5 flex gap-2 items-center"><Badge tone="info">Grade {course.grade_level}</Badge><span className="inline-flex items-center gap-1 text-xs text-slate-500"><Users size={14}/>Course</span></div></Card>}

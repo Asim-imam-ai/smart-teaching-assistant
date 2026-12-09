@@ -1,0 +1,4 @@
+import type {Question} from '../types';
+import {Badge,TextArea} from '../../../components/ui';
+import {AnswerReveal} from './AnswerReveal';
+export function LongQuestion({question,answer='',onAnswer,study=false}:{question:Question;answer?:string;onAnswer?:(text:string)=>void;study?:boolean}){return <article className="surface p-5"><div className="flex gap-2 items-center mb-3"><Badge tone="warning">Long answer</Badge><span className="text-xs text-slate-500">{question.topic}</span></div><h3 className="font-bold text-ink">{question.question}</h3>{study?<div className="mt-4"><AnswerReveal><div>{question.model_answer}</div>{Boolean(question.marking_points?.length)&&<ul className="list-disc pl-5 mt-3">{question.marking_points?.map((v,i)=><li key={i}>{v}</li>)}</ul>}</AnswerReveal></div>:<TextArea className="mt-4" rows={7} value={answer} onChange={e=>onAnswer?.(e.target.value)} placeholder="Organize your answer into clear paragraphs…"/>}</article>}

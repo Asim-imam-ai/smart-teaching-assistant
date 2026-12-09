@@ -1,0 +1,2 @@
+import {TextArea,Field} from '../../../components/ui';
+export function TopicInput({value,onChange}:{value:string;onChange:(value:string)=>void}){return <Field label="What would you like to study?" hint="Enter one topic per line, up to 30 topics. You can also upload a syllabus file."><TextArea rows={5} placeholder={'Photosynthesis\nChlorophyll\nFactors affecting photosynthesis'} value={value} onChange={event=>onChange(event.target.value)}/></Field>}

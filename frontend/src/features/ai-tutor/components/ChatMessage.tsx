@@ -1,0 +1,4 @@
+import type {Message} from '../api';
+import {Bot,UserRound} from 'lucide-react';
+import {SourceCitation} from './SourceCitation';
+export function ChatMessage({message}:{message:Message}){const isUser=message.role==='user';return <div className={`flex gap-3 ${isUser?'flex-row-reverse':''}`}><span className={`grid size-9 shrink-0 place-items-center rounded-xl ${isUser?'bg-brand-600 text-white':'bg-indigo-100 text-indigo-700'}`}>{isUser?<UserRound size={18}/>:<Bot size={19}/>}</span><div className={`max-w-[85%] rounded-2xl p-4 text-sm leading-7 ${isUser?'bg-brand-600 text-white rounded-tr-sm':'bg-white border border-slate-200 text-slate-700 rounded-tl-sm shadow-card'}`}><p className="whitespace-pre-wrap break-words">{message.content}</p><SourceCitation sources={message.sources}/></div></div>}

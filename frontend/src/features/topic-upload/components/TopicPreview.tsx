@@ -1,0 +1,2 @@
+import {Badge} from '../../../components/ui';
+export function TopicPreview({topics}:{topics:string[]}){return <div className="rounded-xl bg-slate-50 p-4"><p className="text-sm font-bold text-slate-700">Selected topics <span className="text-slate-400">({topics.length})</span></p><div className="flex flex-wrap gap-2 mt-3">{topics.length?topics.map(t=><Badge key={t} tone="info">{t}</Badge>):<span className="text-sm text-slate-400">No valid topics entered yet.</span>}</div></div>}

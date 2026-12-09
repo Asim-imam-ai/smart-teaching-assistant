@@ -1,0 +1,8 @@
+import {useParams,Link} from 'react-router-dom';
+import {ArrowLeft,RefreshCcw} from 'lucide-react';
+import {useState} from 'react';
+import {useAssessment} from '../hooks/useAssessment';import {assessmentsApi} from '../api';import {AssessmentViewer} from '../components/AssessmentViewer';
+import {PageHeader,Spinner,ErrorNotice,Card,Badge,Button} from '../../../components/ui';
+export default function AssessmentPage(){const {id=''}=useParams();const {data,error,isLoading,refetch}=useAssessment(id);const [retrying,setRetrying]=useState(false);const [retryError,setRetryError]=useState<unknown>(null);
+ async function retry(){setRetrying(true);setRetryError(null);try{await assessmentsApi.retry(id);void refetch()}catch(e){setRetryError(e)}finally{setRetrying(false)}}
+ return <><Link to="/assessments" className="flex items-center gap-2 text-sm text-slate-500 font-semibold mb-5"><ArrowLeft size={17}/>Assessments</Link><PageHeader title={data?.title??'Assessment'} description="A focused practice set to strengthen your understanding."/>{isLoading?<Spinner/>:error?<ErrorNotice error={error}/>:data?.status==='failed'?<Card><Badge tone="danger">Generation failed</Badge><p className="muted mt-3">The assessment could not be generated. You can retry the job.</p><Button className="mt-4" loading={retrying} onClick={()=>void retry()}><RefreshCcw size={16}/>Retry generation</Button>{retryError&&<div className="mt-3"><ErrorNotice error={retryError}/></div>}</Card>:data?.status!=='completed'?<Card><div className="flex items-center gap-3"><Spinner label="Your assessment is being generated. Checking status…"/></div><p className="muted">This page automatically refreshes while the backend worker processes your request.</p></Card>:<AssessmentViewer assessment={data}/>}</>}
